@@ -158,8 +158,8 @@ describe GirFFI::Builders::ArgumentBuilder do
         it "has the correct value for #post_conversion" do
           _(builder.post_conversion)
             .must_equal [
-              "_v2 = GIMarshallingTests::Object.wrap(_v1.get_pointer(0)).tap" \
-              " { |it| it && it.ref }"
+              "_v2 = GIMarshallingTests::Object.wrap(_v1.get_pointer(0)).tap " \
+              "{ |it| it && it.ref }"
             ]
         end
       end

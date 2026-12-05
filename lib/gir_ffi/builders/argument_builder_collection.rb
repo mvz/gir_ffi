@@ -93,8 +93,8 @@ module GirFFI
                bldr.specialized_type_tag == :callback
               target.mark_as_destroy_notifier bldr
             else
-              warn "Not marking #{target.name} (#{target.specialized_type_tag})" \
-                   " as destroy notifier for #{bldr.name} (#{bldr.specialized_type_tag})"
+              warn "Not marking #{target.name} (#{target.specialized_type_tag}) " \
+                   "as destroy notifier for #{bldr.name} (#{bldr.specialized_type_tag})"
             end
           end
         end
