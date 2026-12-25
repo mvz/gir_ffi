@@ -171,13 +171,13 @@ describe GIMarshallingTests do
     it "has a working function #inout" do
       result = GIMarshallingTests::Flags.inout value2: true
 
-      _(result).must_equal(value1: true)
+      _(result).must_equal({ value1: true })
     end
 
     it "has a working function #out" do
       result = GIMarshallingTests::Flags.out
 
-      _(result).must_equal(value2: true)
+      _(result).must_equal({ value2: true })
     end
 
     it "has a working function #out_uninitialized" do
@@ -191,7 +191,7 @@ describe GIMarshallingTests do
     it "has a working function #returnv" do
       result = GIMarshallingTests::Flags.returnv
 
-      _(result).must_equal(value2: true)
+      _(result).must_equal({ value2: true })
     end
   end
 
@@ -802,7 +802,7 @@ describe GIMarshallingTests do
                                            proc { |_obj| { value2: true } }
       end
 
-      _(derived_instance.vfunc_out_flags).must_equal(value2: true)
+      _(derived_instance.vfunc_out_flags).must_equal({ value2: true })
     end
 
     it "has a working method #vfunc_return_enum" do
@@ -820,7 +820,7 @@ describe GIMarshallingTests do
                                            proc { |_obj| { value2: true } }
       end
 
-      _(derived_instance.vfunc_return_flags).must_equal(value2: true)
+      _(derived_instance.vfunc_return_flags).must_equal({ value2: true })
     end
 
     it "has a working method #vfunc_return_value_and_multiple_inout_parameters" do
@@ -1047,7 +1047,7 @@ describe GIMarshallingTests do
     end
 
     it "has a working method #get_flags" do
-      _(instance.get_flags).must_equal(value1: true)
+      _(instance.get_flags).must_equal({ value1: true })
     end
 
     it "has a working method #get_float" do
@@ -1161,7 +1161,7 @@ describe GIMarshallingTests do
     it "has a working method #set_flags" do
       instance.set_flags value2: true
 
-      _(instance.get_flags).must_equal(value2: true)
+      _(instance.get_flags).must_equal({ value2: true })
     end
 
     it "has a working method #set_float" do
@@ -1432,24 +1432,24 @@ describe GIMarshallingTests do
 
     describe "its 'some-flags' property" do
       it "can be retrieved with #get_property" do
-        _(instance.get_property("some-flags")).must_equal value1: true
+        _(instance.get_property("some-flags")).must_equal({ value1: true })
       end
 
       it "can be retrieved with #some_flags" do
-        _(instance.some_flags).must_equal value1: true
+        _(instance.some_flags).must_equal({ value1: true })
       end
 
       it "can be set with #set_property" do
         instance.set_property("some-flags", value3: true)
 
-        _(instance.get_property("some-flags")).must_equal value3: true
+        _(instance.get_property("some-flags")).must_equal({ value3: true })
       end
 
       it "can be set with #some_flags=" do
         instance.some_flags = :value3
 
-        _(instance.some_flags).must_equal(value3: true)
-        _(instance.get_property("some-flags")).must_equal(value3: true)
+        _(instance.some_flags).must_equal({ value3: true })
+        _(instance.get_property("some-flags")).must_equal({ value3: true })
       end
     end
 
@@ -1958,24 +1958,24 @@ describe GIMarshallingTests do
       before { skip_below("1.52.1") }
 
       it "can be retrieved with #get_property" do
-        _(instance.get_property("some-flags")).must_equal value1: true
+        _(instance.get_property("some-flags")).must_equal({ value1: true })
       end
 
       it "can be retrieved with #some_flags" do
-        _(instance.some_flags).must_equal value1: true
+        _(instance.some_flags).must_equal({ value1: true })
       end
 
       it "can be set with #set_property" do
         instance.set_property("some-flags", value3: true)
 
-        _(instance.get_property("some-flags")).must_equal value3: true
+        _(instance.get_property("some-flags")).must_equal({ value3: true })
       end
 
       it "can be set with #some_flags=" do
         instance.some_flags = :value3
 
-        _(instance.some_flags).must_equal(value3: true)
-        _(instance.get_property("some-flags")).must_equal(value3: true)
+        _(instance.some_flags).must_equal({ value3: true })
+        _(instance.get_property("some-flags")).must_equal({ value3: true })
       end
     end
 
@@ -3922,13 +3922,13 @@ describe GIMarshallingTests do
   it "has a working function #flags_inout" do
     res = GIMarshallingTests.flags_inout value2: true
 
-    _(res).must_equal(value1: true)
+    _(res).must_equal({ value1: true })
   end
 
   it "has a working function #flags_out" do
     res = GIMarshallingTests.flags_out
 
-    _(res).must_equal(value2: true)
+    _(res).must_equal({ value2: true })
   end
 
   it "has a working function #flags_out_uninitialized" do
@@ -3942,7 +3942,7 @@ describe GIMarshallingTests do
   it "has a working function #flags_returnv" do
     res = GIMarshallingTests.flags_returnv
 
-    _(res).must_equal(value2: true)
+    _(res).must_equal({ value2: true })
   end
 
   it "has a working function #float_in" do
@@ -5498,13 +5498,13 @@ describe GIMarshallingTests do
   it "has a working function #no_type_flags_inout" do
     res = GIMarshallingTests.no_type_flags_inout value2: true
 
-    _(res).must_equal(value1: true)
+    _(res).must_equal({ value1: true })
   end
 
   it "has a working function #no_type_flags_out" do
     res = GIMarshallingTests.no_type_flags_out
 
-    _(res).must_equal(value2: true)
+    _(res).must_equal({ value2: true })
   end
 
   it "has a working function #no_type_flags_out_uninitialized" do
@@ -5519,7 +5519,7 @@ describe GIMarshallingTests do
   it "has a working function #no_type_flags_returnv" do
     res = GIMarshallingTests.no_type_flags_returnv
 
-    _(res).must_equal(value2: true)
+    _(res).must_equal({ value2: true })
   end
 
   it "has a working function #off_t_in" do
