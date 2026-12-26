@@ -15,6 +15,14 @@ describe GirFFI::Boolean do
     it "converts 1 to true" do
       _(GirFFI::Boolean.from_native(1, "whatever")).must_equal true
     end
+
+    it "converts a random positive value to true" do
+      _(GirFFI::Boolean.from_native(7346, "whatever")).must_equal true
+    end
+
+    it "converts a random negative value to true" do
+      _(GirFFI::Boolean.from_native(-397, "whatever")).must_equal true
+    end
   end
 
   describe ".to_native" do

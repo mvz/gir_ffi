@@ -9,16 +9,12 @@ module GirFFI
 
     native_type FFI::Type::INT
 
-    NATIVE_TRUE = 1
-    NATIVE_FALSE = 0
-    FROM_NATIVE = { NATIVE_FALSE => false, NATIVE_TRUE => true }.freeze
-
     def self.from_native(value, _context)
-      FROM_NATIVE.fetch(value)
+      value != 0
     end
 
     def self.to_native(value, _context)
-      value ? NATIVE_TRUE : NATIVE_FALSE
+      value ? 1 : 0
     end
 
     def self.size
