@@ -123,7 +123,7 @@ describe GObject::Value do
       gv = GObject::Value.for_gtype Regress::TestFlags.gtype
       gv.set_value :flag2
 
-      _(gv.get_value).must_equal(flag2: true)
+      _(gv.get_value).must_equal({ flag2: true })
     end
 
     it "handles flag values presented as numbers" do

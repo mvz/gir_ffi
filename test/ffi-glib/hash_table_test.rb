@@ -42,7 +42,7 @@ describe GLib::HashTable do
     h = GLib::HashTable.new :utf8, :utf8
     h.insert "foo", "bar"
 
-    _(h.to_hash).must_equal "foo" => "bar"
+    _(h.to_hash).must_equal({ "foo" => "bar" })
   end
 
   it "includes Enumerable" do

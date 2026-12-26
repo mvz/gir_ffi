@@ -429,7 +429,7 @@ describe GirFFI::Builders::UserDefinedBuilder do
         obj = derived_class.new
         obj.the_prop = { value2: true }
 
-        _(obj.the_prop).must_equal value2: true
+        _(obj.the_prop).must_equal({ value2: true })
       end
     end
 

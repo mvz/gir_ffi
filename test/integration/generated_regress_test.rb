@@ -2366,15 +2366,15 @@ describe Regress do
       it "can be set with #set_property" do
         instance.set_property "hash-table", "foo" => -4, "bar" => 83
 
-        _(instance.hash_table.to_hash).must_equal("foo" => -4, "bar" => 83)
+        _(instance.hash_table.to_hash).must_equal({ "foo" => -4, "bar" => 83 })
       end
 
       it "can be set with #hash_table=" do
         instance.hash_table = { "foo" => -4, "bar" => 83 }
 
-        _(instance.hash_table.to_hash).must_equal("foo" => -4, "bar" => 83)
-        _(instance.get_property("hash-table").to_hash).must_equal("foo" => -4,
-                                                                  "bar" => 83)
+        _(instance.hash_table.to_hash).must_equal({ "foo" => -4, "bar" => 83 })
+        _(instance.get_property("hash-table").to_hash).must_equal({ "foo" => -4,
+                                                                    "bar" => 83 })
       end
     end
 
@@ -2390,15 +2390,15 @@ describe Regress do
       it "can be set with #set_property" do
         instance.set_property "hash-table-old", "foo" => 34, "bar" => -3
 
-        _(instance.hash_table_old.to_hash).must_equal("foo" => 34, "bar" => -3)
+        _(instance.hash_table_old.to_hash).must_equal({ "foo" => 34, "bar" => -3 })
       end
 
       it "can be set with #hash_table_old=" do
         instance.hash_table_old = { "foo" => 34, "bar" => -3 }
 
-        _(instance.hash_table_old.to_hash).must_equal("foo" => 34, "bar" => -3)
-        _(instance.get_property("hash-table-old").to_hash).must_equal("foo" => 34,
-                                                                      "bar" => -3)
+        _(instance.hash_table_old.to_hash).must_equal({ "foo" => 34, "bar" => -3 })
+        _(instance.get_property("hash-table-old").to_hash).must_equal({ "foo" => 34,
+                                                                        "bar" => -3 })
       end
     end
 
@@ -3714,7 +3714,7 @@ describe Regress do
   it "has a working function #global_get_flags_out" do
     result = Regress.global_get_flags_out
 
-    _(result).must_equal(flag1: true, flag3: true)
+    _(result).must_equal({ flag1: true, flag3: true })
   end
 
   it "has a working function #has_parameter_named_attrs" do
@@ -4245,9 +4245,9 @@ describe Regress do
     hash = Regress.test_ghash_container_return
 
     _(hash).must_be_instance_of GLib::HashTable
-    _(hash.to_hash).must_equal("foo" => "bar",
-                               "baz" => "bat",
-                               "qux" => "quux")
+    _(hash.to_hash).must_equal({ "foo" => "bar",
+                                 "baz" => "bat",
+                                 "qux" => "quux" })
   end
 
   it "has a working function #test_ghash_everything_return" do
@@ -4275,7 +4275,7 @@ describe Regress do
     _(hash["strings"].get_value.to_a).must_equal %w[first second third]
 
     if has_enum_and_flag_keys
-      _(hash["flags"].get_value).must_equal flag1: true, flag3: true
+      _(hash["flags"].get_value).must_equal({ flag1: true, flag3: true })
       _(hash["enum"].get_value).must_equal :value2
     end
 
@@ -4293,9 +4293,9 @@ describe Regress do
     hash = result.to_hash
 
     _(hash.keys).must_equal ["wibble"]
-    _(hash["wibble"].to_hash).must_equal("foo" => "bar",
-                                         "baz" => "bat",
-                                         "qux" => "quux")
+    _(hash["wibble"].to_hash).must_equal({ "foo" => "bar",
+                                           "baz" => "bat",
+                                           "qux" => "quux" })
   end
 
   it "has a working function #test_ghash_nested_everything_return2" do
@@ -4303,9 +4303,9 @@ describe Regress do
     hash = result.to_hash
 
     _(hash.keys).must_equal ["wibble"]
-    _(hash["wibble"].to_hash).must_equal("foo" => "bar",
-                                         "baz" => "bat",
-                                         "qux" => "quux")
+    _(hash["wibble"].to_hash).must_equal({ "foo" => "bar",
+                                           "baz" => "bat",
+                                           "qux" => "quux" })
   end
 
   it "has a working function #test_ghash_nothing_in" do
@@ -4484,7 +4484,7 @@ describe Regress do
     value = nil
     Regress.test_hash_table_callback("foo" => 42) { |hash| value = hash }
 
-    _(value.to_hash).must_equal("foo" => 42)
+    _(value.to_hash).must_equal({ "foo" => 42 })
   end
 
   it "has a working function #test_int" do
