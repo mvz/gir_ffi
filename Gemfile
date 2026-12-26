@@ -9,7 +9,7 @@ group :development, :test do
   gem "aruba", "~> 3.0"
   gem "cucumber", "~> 12.0"
   gem "irb", "~> 1.17"
-  gem "minitest", "~> 6.0"
+  gem "minitest", "~> 6.0.0"
   gem "minitest-focus", ["~> 1.3", ">= 1.3.1"]
   gem "rake", "~> 13.0"
   gem "rake-manifest", "~> 0.2.0"

@@ -1403,7 +1403,14 @@ describe Regress do
     it "has a writable field name_conflict" do
       skip_below "1.83.2"
 
+      # This field is not initialized by regress_test_boxed_c_new, so can be
+      # true or false
+      _([true, false]).must_include instance.name_conflict
+
+      instance.name_conflict = false
+
       _(instance.name_conflict).must_equal false
+
       instance.name_conflict = true
 
       _(instance.name_conflict).must_equal true
@@ -1417,6 +1424,9 @@ describe Regress do
 
     it "has a working method #name_conflict" do
       skip_below "1.83.2"
+
+      # Ensure this field has a known value
+      instance.name_conflict = false
 
       # NOTE: This method just returns the writable field so cannot in effect
       # be distinguished from the generated getter.
