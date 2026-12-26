@@ -57,7 +57,7 @@ gem install gir_ffi
 
 ## Requirements
 
-GirFFI is supported on CRuby 3.2 through 4.0.
+GirFFI is supported on CRuby 3.2 through 4.1.
 
 You will also need gobject-introspection installed with some
 introspection data.
